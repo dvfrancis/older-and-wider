@@ -735,7 +735,7 @@ The tests used a local server and headless Google Chrome, driven by a Playwright
 | Turn off JavaScript | No banner shows. "Cookie settings" and "Play here" are hidden. The "Listen on Acast" link shows. No third-party embed loads. | PASS |
 | Set `prefers-reduced-motion: reduce` | The banner shows with no animation. | PASS |
 
-`assets/js/analytics.js` now holds the real ID `G-KQEX5744PM`. After the deploy, do the GA4 Realtime test in issue #21.
+`assets/js/analytics.js` now holds the real ID `G-BBRH6DJL6F`. This ID is for a GA4 property that holds this site only. It replaced `G-KQEX5744PM` on 4 December 2026. After the deploy, do the GA4 Realtime test in issue #21.
 
 ### External Links
 

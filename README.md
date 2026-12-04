@@ -373,7 +373,7 @@ The project keeps them for reference. The build script does not deploy them. The
     - "Reject" deletes the `_ga` and `_ga_*` cookies for the current host and its parent domains.
     - The script `assets/js/analytics.js` loads Google Analytics only when the stored choice is "accepted". It listens for the event `oaw:consentchange` from `consent.js`. Thus "Accept" loads Google Analytics without a reload.
     - Without JavaScript, the banner does not show, and no analytics load.
-    - The constant `GA_MEASUREMENT_ID` at the top of `assets/js/analytics.js` holds the GA4 ID `G-KQEX5744PM`. dominicfrancis.co.uk uses the same ID. Filter GA4 reports by the hostname `older-and-wider.dominicfrancis.co.uk` to see this site alone.
+    - The constant `GA_MEASUREMENT_ID` at the top of `assets/js/analytics.js` holds the GA4 ID `G-BBRH6DJL6F`. This site has its own GA4 property, so its reports show this site only.
 
 - Custom 404:
 
