@@ -14,11 +14,14 @@ name: Update episodes
 on:
   # New episodes come out on Friday at about 02:00 to 04:00 UTC (the pubDate
   # in the feed). The first run puts the episode on the site by the morning.
-  # The second run catches an episode that comes out late. The minutes are
-  # not on the hour, because scheduled runs at the hour are often late.
+  # The second run catches an episode that comes out late. GitHub can skip
+  # a scheduled run when it is busy. The Saturday run catches an episode
+  # when GitHub skipped both Friday runs. The minutes are not on the hour,
+  # because scheduled runs at the hour are often late.
   schedule:
     - cron: "17 6 * * 5"
     - cron: "17 18 * * 5"
+    - cron: "17 7 * * 6"
   workflow_dispatch:
 
 permissions: {}
