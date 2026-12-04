@@ -248,13 +248,16 @@ class HelperTest(unittest.TestCase):
 
     def test_sitemap_lastmod(self):
         sitemap = (HERE.parent / "sitemap.xml").read_text(encoding="utf-8")
-        day = update_episodes.datetime.date(2026, 12, 4)
+        # The date must not be in sitemap.xml already. update_instagram.py
+        # writes the date of today for the message board, so a recent date
+        # can be there. No page of the site has a date in the year 2000.
+        day = update_episodes.datetime.date(2000, 1, 7)
         new = update_episodes.update_sitemap(sitemap, day)
         self.assertIn(
-            f"<loc>{update_episodes.HOME_URL}</loc>\n    <lastmod>2026-12-04</lastmod>", new
+            f"<loc>{update_episodes.HOME_URL}</loc>\n    <lastmod>2000-01-07</lastmod>", new
         )
         # Only the home page changes.
-        self.assertEqual(new.count("2026-12-04"), 1)
+        self.assertEqual(new.count("2000-01-07"), 1)
         with self.assertRaises(update_episodes.FeedError):
             update_episodes.update_sitemap("<urlset/>", day)
 
