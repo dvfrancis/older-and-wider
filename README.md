@@ -582,7 +582,7 @@ The parts that update are these:
 These files do the work:
 
 - `scripts/update_episodes.py` reads the Acast RSS feed. It changes only the text between the episode marker comments in `index.html`, for example `<!-- episodes:masthead:start -->`. The script uses the Python standard library only.
-- `.github/workflows/update-episodes.yml` runs the script each Friday at 06:17 and 18:17 UTC. You can also start it manually from the Actions tab in GitHub.
+- `.github/workflows/update-episodes.yml` runs the script each Friday at 06:17 and 18:17 UTC, and each Saturday at 07:17 UTC. You can also start it manually from the Actions tab in GitHub.
 - `scripts/test_update_episodes.py` contains the tests. The workflow runs the tests before the script.
 
 The workflow does these steps:
@@ -611,7 +611,7 @@ The script obeys these rules:
 - It keeps the bingo layout. The 15 numbers go up column by column. Each row has five numbers and four blanks.
 - When `index.html` changes, it sets the `lastmod` date of the home page in `sitemap.xml` to the date of the latest episode.
 
-The start time of 06:17 UTC is after the usual release time of an episode. The feed shows a release at about 02:00 to 04:00 UTC each Friday. The run at 18:17 UTC catches an episode that comes out late.
+The start time of 06:17 UTC is after the usual release time of an episode. The feed shows a release at about 02:00 to 04:00 UTC each Friday. The run at 18:17 UTC catches an episode that comes out late. GitHub can skip a scheduled run when it is busy. On 4 December 2026 it skipped the run at 06:17 UTC. The Saturday run at 07:17 UTC catches an episode when GitHub skipped both Friday runs. When there is no new episode, a run changes nothing and does not deploy.
 
 Do not edit the text between the episode markers by hand. The next run replaces it.
 
