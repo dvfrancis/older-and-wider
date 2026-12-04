@@ -3,10 +3,9 @@
 (function () {
     "use strict";
 
-    // The GA4 measurement ID. dominicfrancis.co.uk uses the same ID.
-    // In GA4, filter reports by hostname to see this site alone.
+    // The GA4 measurement ID. This site has its own GA4 property.
     // If the value is the placeholder G-XXXXXXXXXX, this file does nothing.
-    var GA_MEASUREMENT_ID = "G-KQEX5744PM";
+    var GA_MEASUREMENT_ID = "G-BBRH6DJL6F";
 
     // A real ID is "G-" and letters or digits. The placeholder is all X.
     var isRealId = /^G-[A-Z0-9]{4,}$/.test(GA_MEASUREMENT_ID) && !/^G-X+$/.test(GA_MEASUREMENT_ID);
