@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design-options/pier-show/index.html"
+        ],
+        "createdAt": "2026-12-04T10:33:20.490Z",
+        "reason": "CLAUDE.md: design-options/ holds earlier design concepts for reference only; build.sh does not deploy it"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design-options/magazine/index.html"
+        ],
+        "createdAt": "2026-12-04T10:33:20.503Z",
+        "reason": "CLAUDE.md: design-options/ holds earlier design concepts for reference only; build.sh does not deploy it"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design-options/bingo/index.html"
+        ],
+        "createdAt": "2026-12-04T10:33:20.516Z",
+        "reason": "CLAUDE.md: design-options/ holds earlier design concepts for reference only; build.sh does not deploy it"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "design-options/magazine/index.html"
+        ],
+        "createdAt": "2026-12-04T10:33:20.530Z",
+        "reason": "CLAUDE.md: design-options/ holds earlier design concepts for reference only; build.sh does not deploy it"
+      }
+    ]
+  }
+}
