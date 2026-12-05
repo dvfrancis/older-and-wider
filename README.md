@@ -256,6 +256,7 @@ The project keeps them for reference. The build script does not deploy them. The
 
     - The footer is at the bottom of each page. It shows the logotype "Older and Wider".
     - It has links to Instagram, Facebook and the shop at [olderandwider.shop](https://olderandwider.shop).
+    - It has a yellow badge with the text "Unofficial fan site". The podcast and its hosts do not run this site.
     - It has a credit link to the author of the website.
     - It has a "Privacy" link to `privacy.html`, and a "Cookie settings" button. The button opens the cookie banner again.
     - The "Cookie settings" button is hidden without JavaScript, because it needs `assets/js/consent.js`.

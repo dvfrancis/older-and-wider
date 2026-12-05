@@ -730,6 +730,8 @@ The tests used a local server and headless Google Chrome, driven by a Playwright
 | Press "Reject" | The site stores "rejected" and deletes the `_ga` and `_ga_*` cookies. Other cookies stay. | PASS |
 | Reload the page after "Reject" | The banner stays closed. | PASS |
 | Press "Cookie settings" in the footer | The banner opens, shows the earlier choice and gets focus. | PASS |
+| Look at the footer of each of the seven pages at 375px and 1440px | A yellow "Unofficial fan site" badge shows above the Privacy link. The page does not scroll sideways. | PASS, 5 December 2026 |
+| Read "Who looks after this site" on `privacy.html` | The text says that this is an unofficial fan site and that the podcast does not run it. | PASS, 5 December 2026 |
 | Use the banner with the keyboard | Tab goes to the privacy link, "Accept" and "Reject". After a choice, focus goes back to "Cookie settings". | PASS |
 | Press "Play here" on the home page | The Acast player loads in place of the button and gets focus. | PASS |
 | Turn off JavaScript | No banner shows. "Cookie settings" and "Play here" are hidden. The "Listen on Acast" link shows. No third-party embed loads. | PASS |
