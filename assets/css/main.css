@@ -2153,6 +2153,23 @@ a {
     display: none;
 }
 
+/* The fan site badge: a yellow slab, like the flash on the cover.
+   It tells visitors that the podcast does not run this site. */
+.fan-badge {
+    justify-self: start;
+    margin: 0 0 0.5rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transform: rotate(-2deg);
+}
+
 
 /* ==========================================================================
    Page: index.html, the click-to-load player

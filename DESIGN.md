@@ -528,6 +528,11 @@ The bingo ticket has scalloped tear-off edges at the top and bottom, and a dotte
 - **Motion:** the banner rises from the bottom over 0.45s on the out-expo curve. Under `prefers-reduced-motion: reduce` it has no animation.
 - **Reopen:** the "Cookie settings" button in the footer (`.footer-settings`) opens the banner and shows the earlier choice.
 
+### Fan site badge (all pages)
+- **Purpose:** It tells visitors that the podcast and its hosts do not run this site.
+- **Position:** `.fan-badge`. The first item of `.footer-meta`, above the Privacy link.
+- **Style:** a Flash Yellow slab with ink text. Barlow Condensed 700, 1.125rem, capitals. It is turned by -2deg, like a sticker.
+
 ### Privacy page
 - **Intro band:** Cover Pink. A Headline title in Masthead Red (`.privacy-title`), the issue line with the date, and Body Large text (`.privacy-lead`).
 - **Table band:** Paper White. On phones, each row of `.privacy-table` is a block with a Label above each value. From 48rem it is a table with a 3px ink rule under the headings.
