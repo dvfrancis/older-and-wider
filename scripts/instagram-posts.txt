@@ -23,6 +23,7 @@
 # When you commit a change to this file on main, the update action builds the page.
 # If a line is not correct, the action stops and names the line. The page does not change.
 
+2026-12-10 | https://www.instagram.com/p/DgxuywOiETm/ | "Recording the audio book of The Book of Nanas by your form captains"
 2026-12-08 | https://www.instagram.com/p/DgsvvSZiOr1/ | Arlo helps to dress the Christmas tree, and the homemade cards
 2026-12-06 | https://www.instagram.com/p/DgnKa3uiGFV/ | "LOVED. Duncan Grant and Vanessa Bell at Tate Britain"
 2026-12-05 | https://www.instagram.com/p/Dgkl8esiJVU/ | "Skinny culture corner this week"
@@ -31,4 +32,3 @@
 2026-12-03 | https://www.instagram.com/p/Dgf3Q61RqtZ/ | Fake snow from cornflour and hair conditioner, and the clear up after
 2026-12-02 | https://www.instagram.com/p/DgcO6HvICEj/ | A book Arlo loves, and a Christmas idea for four year olds
 2026-11-27 | https://www.instagram.com/p/DgR-Yh7CKEX/ | This week's Culture Corner
-2026-11-26 | https://www.instagram.com/reel/DgNGi6Zonxq/ | The new live show is announced, with tickets on sale from 27 November
