@@ -2,11 +2,14 @@
 # deploys the site. scripts/update_episodes.py does the work and changes only
 # the text between the episode marker comments.
 #
-# The ruleset on main refuses a direct push, so the update job pushes a
-# branch, opens a pull request and merges it. The repository setting "Allow
-# GitHub Actions to create and approve pull requests" must be on. A merge
-# made with GITHUB_TOKEN does not start other workflows, so the merge does
-# not start deploy.yml. The deploy job calls deploy.yml directly
+# The ruleset on main refuses a direct push and requires signed commits.
+# .github/scripts/signed-merge.sh makes a signed commit on a new branch
+# through the GitHub API, opens a pull request and squash-merges it. The
+# repository setting "Allow GitHub Actions to create and approve pull
+# requests" must be on.
+#
+# A merge made with GITHUB_TOKEN does not start other workflows, so the
+# merge does not start deploy.yml. The deploy job calls deploy.yml directly
 # instead. A called workflow runs in the context of this workflow, which
 # runs on refs/heads/main. The OIDC subject is therefore
 # repo:<owner>/<repo>:ref:refs/heads/main, the subject that the deploy role
@@ -66,43 +69,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EPISODE: ${{ steps.update.outputs.episode }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          branch="bot/episode-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git switch -c "$branch"
-          git add index.html sitemap.xml
-          git commit -m "chore: update the home page for episode $EPISODE"
-          # Main can move while this job runs. Put the commit on top of it.
-          git pull --rebase origin main
-          git push origin "HEAD:refs/heads/$branch"
-          head_sha="$(git rev-parse HEAD)"
-          # The ruleset on main refuses a direct push. The job opens a pull
-          # request and merges it.
-          number="$(gh api "repos/$GITHUB_REPOSITORY/pulls" \
-            -f title="chore: update the home page for episode $EPISODE" \
-            -f head="$branch" -f base=main \
-            -f body="The $GITHUB_WORKFLOW workflow opened this pull request. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --jq .number)"
-          echo "Pull request #$number"
-          # GitHub needs a few seconds to calculate if the pull request can merge.
-          mergeable=""
-          for attempt in 1 2 3 4 5 6 7 8 9 10; do
-            mergeable="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq .mergeable)"
-            [ "$mergeable" != "null" ] && break
-            sleep 3
-          done
-          if [ "$mergeable" != "true" ]; then
-            echo "::error::Pull request #$number cannot merge (mergeable: $mergeable). Merge it by hand."
-            exit 1
-          fi
-          # The sha value stops the merge if the branch changed after the push.
-          merge_sha="$(gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$number/merge" \
-            -f merge_method=squash -f sha="$head_sha" \
-            -f commit_title="chore: update the home page for episode $EPISODE" -f commit_message="" \
-            --jq .sha)"
-          echo "sha=$merge_sha" >> "$GITHUB_OUTPUT"
-          echo "Merged pull request #$number as $merge_sha" >> "$GITHUB_STEP_SUMMARY"
+        run: >-
+          .github/scripts/signed-merge.sh bot/episode
+          "chore: update the home page for episode $EPISODE"
+          index.html sitemap.xml
 
       - name: Report the result
         env:
