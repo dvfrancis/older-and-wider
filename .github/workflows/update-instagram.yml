@@ -9,8 +9,11 @@
 # - List mode, when the secrets do not exist. The script builds the posts
 #   from scripts/instagram-posts.txt.
 #
-# A push made with GITHUB_TOKEN does not start other workflows, so the push
-# below does not start deploy.yml. The deploy job calls deploy.yml directly
+# The ruleset on main refuses a direct push, so the update job pushes a
+# branch, opens a pull request and merges it. The repository setting "Allow
+# GitHub Actions to create and approve pull requests" must be on. A merge
+# made with GITHUB_TOKEN does not start other workflows, so the merge does
+# not start deploy.yml. The deploy job calls deploy.yml directly
 # instead. A called workflow runs in the context of this workflow, which
 # runs on refs/heads/main. The OIDC subject is therefore
 # repo:<owner>/<repo>:ref:refs/heads/main, the subject that the deploy role
@@ -51,12 +54,13 @@ concurrency:
 
 jobs:
   update:
-    # The push and the OIDC trust both need main. A manual run on another
+    # The merge and the OIDC trust both need main. A manual run on another
     # branch does nothing.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      pull-requests: write
     outputs:
       changed: ${{ steps.update.outputs.changed }}
       sha: ${{ steps.commit.outputs.sha }}
@@ -81,12 +85,16 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
         run: python3 scripts/update_instagram.py
 
-      - name: Commit and push the change
+      - name: Merge the change through a pull request
         id: commit
         if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="bot/instagram-posts-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
           git add -A -- message-board.html sitemap.xml
           # The image folder exists only after a run in API mode.
           if [ -d assets/images/instagram ] || [ -n "$(git ls-files assets/images/instagram)" ]; then
@@ -95,8 +103,34 @@ jobs:
           git commit -m "chore: update the Instagram posts on the message board"
           # Main can move while this job runs. Put the commit on top of it.
           git pull --rebase origin main
-          git push origin HEAD:main
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git push origin "HEAD:refs/heads/$branch"
+          head_sha="$(git rev-parse HEAD)"
+          # The ruleset on main refuses a direct push. The job opens a pull
+          # request and merges it.
+          number="$(gh api "repos/$GITHUB_REPOSITORY/pulls" \
+            -f title="chore: update the Instagram posts on the message board" \
+            -f head="$branch" -f base=main \
+            -f body="The $GITHUB_WORKFLOW workflow opened this pull request. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --jq .number)"
+          echo "Pull request #$number"
+          # GitHub needs a few seconds to calculate if the pull request can merge.
+          mergeable=""
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            mergeable="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq .mergeable)"
+            [ "$mergeable" != "null" ] && break
+            sleep 3
+          done
+          if [ "$mergeable" != "true" ]; then
+            echo "::error::Pull request #$number cannot merge (mergeable: $mergeable). Merge it by hand."
+            exit 1
+          fi
+          # The sha value stops the merge if the branch changed after the push.
+          merge_sha="$(gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$number/merge" \
+            -f merge_method=squash -f sha="$head_sha" \
+            -f commit_title="chore: update the Instagram posts on the message board" -f commit_message="" \
+            --jq .sha)"
+          echo "sha=$merge_sha" >> "$GITHUB_OUTPUT"
+          echo "Merged pull request #$number as $merge_sha" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Report the result
         env:
