@@ -570,15 +570,16 @@ The `DIRS` list contains only `assets`. Thus the script does not deploy `design-
 
 ### Updates Through Pull Requests
 
-A ruleset protects the `main` branch. The ruleset refuses a direct push to `main`, a force push and the deletion of the branch. Each change must come through a pull request. The ruleset does not require an approval.
+A ruleset protects the `main` branch. The ruleset refuses a direct push to `main`, a force push and the deletion of the branch. Each change must come through a pull request. The ruleset allows only a squash merge, and each commit must have a verified signature. The ruleset does not require an approval.
 
-The episode update and the Instagram update change pages without a person. Each workflow does these steps:
+The episode update and the Instagram update change pages without a person. A commit that `git` makes on the runner has no signature, so the ruleset blocks it. Thus each workflow runs `.github/scripts/signed-merge.sh`, which does these steps:
 
-1. It commits the change to a new branch, for example `bot/episode-<run ID>-<attempt>`.
-2. It opens a pull request from that branch to `main`.
-3. It waits until GitHub reports that the pull request can merge.
-4. It merges the pull request with a squash merge. The merge gives the SHA of the commit that the push checked. Thus the merge stops if the branch changed after the push.
-5. GitHub deletes the branch after the merge.
+1. It makes a new branch from `main`, for example `bot/episode-<run ID>-<attempt>`.
+2. It sends the changed files to the GitHub GraphQL mutation `createCommitOnBranch`. GitHub makes the commit on the branch and signs it.
+3. It opens a pull request from that branch to `main`.
+4. It waits until GitHub reports that the pull request can merge.
+5. It merges the pull request with a squash merge. GitHub signs the squash commit. The merge gives the SHA of the signed commit. Thus the merge stops if the branch changed after the commit.
+6. GitHub deletes the branch after the merge.
 
 If the pull request cannot merge, the run stops with a red cross. The pull request stays open. Correct the problem, then merge the pull request by hand.
 
@@ -607,7 +608,7 @@ The workflow does these steps:
 
 1. It runs the tests.
 2. It runs the script against the live feed.
-3. If `index.html` changes, it commits `index.html` and `sitemap.xml` to a new branch as "chore: update the home page for episode N". It rebases the commit on `main` before the push, because `main` can move while the job runs.
+3. If `index.html` changes, it makes a signed commit of `index.html` and `sitemap.xml` on a new branch as "chore: update the home page for episode N".
 4. It opens a pull request from that branch, and merges it to `main` with a squash merge. Refer to [Updates Through Pull Requests](#updates-through-pull-requests).
 5. It calls `deploy.yml` to publish the merge commit.
 
@@ -912,7 +913,7 @@ The workflow does these steps:
 1. It installs `cwebp`.
 2. It runs the tests.
 3. It runs the script. The script selects the mode from the secrets.
-4. If the page changes, it commits `message-board.html`, `sitemap.xml` and `assets/images/instagram/` to a new branch as "chore: update the Instagram posts on the message board". It rebases the commit on `main` before the push.
+4. If the page changes, it makes a signed commit of `message-board.html`, `sitemap.xml` and `assets/images/instagram/` on a new branch as "chore: update the Instagram posts on the message board".
 5. It opens a pull request from that branch, and merges it to `main` with a squash merge. Refer to [Updates Through Pull Requests](#updates-through-pull-requests).
 6. It calls `deploy.yml` to publish the merge commit.
 7. It refreshes the access token when a refresh is due. The section [Token Refresh](#token-refresh) gives the rules.

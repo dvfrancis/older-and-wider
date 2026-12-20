@@ -92,7 +92,7 @@ The Deployment section of the README describes this pipeline. If you change `bui
 
 ## Git
 
-A ruleset on `main` refuses direct pushes, force pushes and deletion. The two update workflows therefore push a `bot/` branch, open a pull request and merge it themselves (README section "Updates Through Pull Requests"). The repository setting "Allow GitHub Actions to create and approve pull requests" must stay on.
+A ruleset on `main` refuses direct pushes, force pushes and deletion, allows only squash merges and requires signed commits. The repository allows only squash merges. The two update workflows run `.github/scripts/signed-merge.sh`: it makes a signed commit on a `bot/` branch through the GraphQL mutation `createCommitOnBranch`, opens a pull request and squash-merges it (README section "Updates Through Pull Requests"). A plain `git commit` on a runner is unsigned, so do not go back to one. The repository setting "Allow GitHub Actions to create and approve pull requests" must stay on.
 
 
-Conventional commit prefixes are used throughout: `docs:`, `refactor:`, `style:`, `chore:`, `feat:`. Work happens on a branch and merges to `main` via pull request — a push to `main` deploys to production.
+Conventional commit prefixes are used throughout: `docs:`, `refactor:`, `style:`, `chore:`, `feat:`. Work happens on a branch and merges to `main` via a squash-merged pull request — a merge to `main` deploys to production.
