@@ -78,14 +78,15 @@ The live site can be accessed [here].
 4. [Testing](#testing)
 5. [Deployment](#deployment)
     1. [Amazon S3 and CloudFront](#amazon-s3-and-cloudfront)
-    2. [Automatic Episode Update](#automatic-episode-update)
-    3. [Live Shows Maintenance](#live-shows-maintenance)
+    2. [Updates Through Pull Requests](#updates-through-pull-requests)
+    3. [Automatic Episode Update](#automatic-episode-update)
+    4. [Live Shows Maintenance](#live-shows-maintenance)
         1. [Add a Show](#add-a-show)
         2. [Correct a Show](#correct-a-show)
         3. [Remove a Cancelled Show](#remove-a-cancelled-show)
         4. [Move a Finished Tour to the Archive](#move-a-finished-tour-to-the-archive)
         5. [Add or Correct a Venue](#add-or-correct-a-venue)
-    4. [Archive Maintenance](#archive-maintenance)
+    5. [Archive Maintenance](#archive-maintenance)
         1. [Add an Older and Wider Show to the Archive](#add-an-older-and-wider-show-to-the-archive)
         2. [Move a Tour from the Live Shows Page to the Archive](#move-a-tour-from-the-live-shows-page-to-the-archive)
         3. [Add a Solo Tour](#add-a-solo-tour)
@@ -93,19 +94,19 @@ The live site can be accessed [here].
         5. [Add a Book to Wider Work](#add-a-book-to-wider-work)
         6. [Update the Venue List](#update-the-venue-list)
         7. [Data Sources and Limits](#data-sources-and-limits)
-    5. [Instagram Posts](#instagram-posts)
+    6. [Instagram Posts](#instagram-posts)
         1. [Add a Post to the Message Board](#add-a-post-to-the-message-board)
         2. [How the Update Works](#how-the-update-works)
         3. [Login Type](#login-type)
         4. [Switch On API Mode](#switch-on-api-mode)
         5. [Token Refresh](#token-refresh)
         6. [Tasks After the First API Run](#tasks-after-the-first-api-run)
-    6. [Sitemap and robots.txt](#sitemap-and-robotstxt)
-    7. [Search and Share Tags](#search-and-share-tags)
-    8. [Security Headers](#security-headers)
-    9. [Forks](#forks)
-    10. [Local Clones](#local-clones)
-    11. [Gitpod Workspaces](#gitpod-workspaces)
+    7. [Sitemap and robots.txt](#sitemap-and-robotstxt)
+    8. [Search and Share Tags](#search-and-share-tags)
+    9. [Security Headers](#security-headers)
+    10. [Forks](#forks)
+    11. [Local Clones](#local-clones)
+    12. [Gitpod Workspaces](#gitpod-workspaces)
 6. [Credits and References](#credits-and-references)
 7. [Technologies Used](#technologies-used)
 8. [Acknowledgements](#acknowledgements)
@@ -567,6 +568,22 @@ The `PAGES` list contains these files:
 
 The `DIRS` list contains only `assets`. Thus the script does not deploy `design-options/` or `documentation/`. The redesign removed `contact.html`, `contact-completion.html` and `mailing-list-completion.html` from the list.
 
+### Updates Through Pull Requests
+
+A ruleset protects the `main` branch. The ruleset refuses a direct push to `main`, a force push and the deletion of the branch. Each change must come through a pull request. The ruleset does not require an approval.
+
+The episode update and the Instagram update change pages without a person. Each workflow does these steps:
+
+1. It commits the change to a new branch, for example `bot/episode-<run ID>-<attempt>`.
+2. It opens a pull request from that branch to `main`.
+3. It waits until GitHub reports that the pull request can merge.
+4. It merges the pull request with a squash merge. The merge gives the SHA of the commit that the push checked. Thus the merge stops if the branch changed after the push.
+5. GitHub deletes the branch after the merge.
+
+If the pull request cannot merge, the run stops with a red cross. The pull request stays open. Correct the problem, then merge the pull request by hand.
+
+The workflows need this repository setting: Settings, Actions, General, Workflow permissions, "Allow GitHub Actions to create and approve pull requests". If the setting is off, the step "Merge the change through a pull request" fails with HTTP 403.
+
 ### Automatic Episode Update
 
 The home page shows the latest episode and the 15 episodes before it. A GitHub Action keeps this content up to date. The hosts do not need to do any work.
@@ -590,12 +607,13 @@ The workflow does these steps:
 
 1. It runs the tests.
 2. It runs the script against the live feed.
-3. If `index.html` changes, it commits `index.html` and `sitemap.xml` to `main` as "chore: update the home page for episode N". It rebases the commit on `main` before the push, because `main` can move while the job runs.
-4. It calls `deploy.yml` to publish the commit.
+3. If `index.html` changes, it commits `index.html` and `sitemap.xml` to a new branch as "chore: update the home page for episode N". It rebases the commit on `main` before the push, because `main` can move while the job runs.
+4. It opens a pull request from that branch, and merges it to `main` with a squash merge. Refer to [Updates Through Pull Requests](#updates-through-pull-requests).
+5. It calls `deploy.yml` to publish the merge commit.
 
 If `index.html` does not change, the workflow stops after step 2.
 
-A push from the `GITHUB_TOKEN` of a workflow does not start other workflows. Thus step 4 calls `deploy.yml` directly. The called workflow runs on `refs/heads/main`, so the deploy role trusts it.
+A merge from the `GITHUB_TOKEN` of a workflow does not start other workflows. Thus step 5 calls `deploy.yml` directly. The called workflow runs on `refs/heads/main`, so the deploy role trusts it.
 
 The script obeys these rules:
 
@@ -894,13 +912,14 @@ The workflow does these steps:
 1. It installs `cwebp`.
 2. It runs the tests.
 3. It runs the script. The script selects the mode from the secrets.
-4. If the page changes, it commits `message-board.html`, `sitemap.xml` and `assets/images/instagram/` to `main` as "chore: update the Instagram posts on the message board". It rebases the commit on `main` before the push.
-5. It calls `deploy.yml` to publish the commit.
-6. It refreshes the access token when a refresh is due. The section [Token Refresh](#token-refresh) gives the rules.
+4. If the page changes, it commits `message-board.html`, `sitemap.xml` and `assets/images/instagram/` to a new branch as "chore: update the Instagram posts on the message board". It rebases the commit on `main` before the push.
+5. It opens a pull request from that branch, and merges it to `main` with a squash merge. Refer to [Updates Through Pull Requests](#updates-through-pull-requests).
+6. It calls `deploy.yml` to publish the merge commit.
+7. It refreshes the access token when a refresh is due. The section [Token Refresh](#token-refresh) gives the rules.
 
 If the page does not change, the workflow stops after step 3. The step summary of each run shows the mode.
 
-A push from the `GITHUB_TOKEN` of a workflow does not start other workflows. Thus step 5 calls `deploy.yml` directly. The called workflow runs on `refs/heads/main`, so the deploy role trusts it.
+A merge from the `GITHUB_TOKEN` of a workflow does not start other workflows. Thus step 6 calls `deploy.yml` directly. The called workflow runs on `refs/heads/main`, so the deploy role trusts it.
 
 The script obeys these rules in both modes:
 
