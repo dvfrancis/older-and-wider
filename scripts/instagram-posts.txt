@@ -23,6 +23,7 @@
 # When you commit a change to this file on main, the update action builds the page.
 # If a line is not correct, the action stops and names the line. The page does not change.
 
+2026-12-21 | https://www.instagram.com/p/DhNJLhUILKc/ | A happy Xmas painting by Ollie Crandon, and news of a slightly shorter pod on Xmas day
 2026-12-19 | https://www.instagram.com/p/DhIx_5XiMGb/ | A tip to spend an hour with the Pre Raphaelites at the Birmingham city art gallery
 2026-12-19 | https://www.instagram.com/p/DhIsyjwITqh/ | "Judith has started some serious Xmas cooking. Hard innit."
 2026-12-19 | https://www.instagram.com/p/DhILsy1iPvl/ | This week's culture corner, and a call for your 2026 cultural highlights
@@ -31,4 +32,3 @@
 2026-12-17 | https://www.instagram.com/p/DhDtYfNItx-/ | Arlo arranges himself a candlelit meal, with some cucumber
 2026-12-16 | https://www.instagram.com/p/DhAqWPWIaw_/ | "Very successful purchase from M and S - £60 and loads of compliments"
 2026-12-12 | https://www.instagram.com/p/Dg2UnriiNZm/ | This week's culture corner: art, pods, radio, telly and books
-2026-12-11 | https://www.instagram.com/p/Dg0akHQI11S/ | Your Christmas elves, after two intense days recording the Nana book audio
