@@ -23,6 +23,8 @@
 # When you commit a change to this file on main, the update action builds the page.
 # If a line is not correct, the action stops and names the line. The page does not change.
 
+2026-12-30 | https://www.instagram.com/p/DhkSsgdIUvB/ | Culture corner: a visit to the Nan Goldin exhibition at the Hayward with Geof
+2026-12-29 | https://www.instagram.com/p/DhiiCrQCKuM/ | "Wintry walk today and why does Mike never suit a hat?"
 2026-12-28 | https://www.instagram.com/p/DhgCgLNIdBf/ | "Twixmas joy - a brand new work book and a nice pen"
 2026-12-27 | https://www.instagram.com/p/DhdR0htCKSq/ | Culture corner details are on the live transcript, with a new template from 8 January
 2026-12-27 | https://www.instagram.com/p/Dhcm6HRoYOP/ | "This stage of Xmas spoiling - chicken nuggets for breakfast in front of the telly"
@@ -30,5 +32,3 @@
 2026-12-25 | https://www.instagram.com/p/DhYSdGgofny/ | "Jenny thank you SO much for your papier mache masterpiece"
 2026-12-24 | https://www.instagram.com/p/DhWEnnJoZ3T/ | "Me and my girls"
 2026-12-24 | https://www.instagram.com/reel/DhVP1nyomrn/ | "Our official Christmas Message to the Older and Wider parliament of Owls"
-2026-12-23 | https://www.instagram.com/p/DhTITikInEY/ | "Guess whose salad drawer, is it Jenny's?"
-2026-12-21 | https://www.instagram.com/p/DhNJLhUILKc/ | A happy Xmas painting by Ollie Crandon, and news of a slightly shorter pod on Xmas day
